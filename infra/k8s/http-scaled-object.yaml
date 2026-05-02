@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: boring-lakshmi-cc94f986d1-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-c4bb00-coll-182903e48b574f41ad67de902eedf11d/ # e.g. /infallible-naveen-... boring-lakshmi-cc94f986d1/
+  scaleTargetRef:
+    name: boring-lakshmi-cc94f986d1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: boring-lakshmi-cc94f986d1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
